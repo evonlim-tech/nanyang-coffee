@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南洋傳統咖啡｜一杯南洋咖啡，一段家的故事</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --taupe:#9D8189;
+    --beige:#E8D8C4;
+    --bg:#FAF7F2;
+    --ink:#4B3B35;
+    --brown:#7A5C4D;
+    --latte:#D8C3A5;
+    --rim-green:#5C6B4F;
+    --paper: #FFFDF9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans TC","Noto Sans",sans-serif;
+    line-height:1.9;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{ font-family:"Noto Serif TC", serif; }
+  .accent-en{
+    font-family:"Cormorant Garamond", serif;
+    font-style:italic;
+    letter-spacing:0.12em;
+  }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; text-decoration:none; }
+  .wrap{ max-width:1100px; margin:0 auto; padding:0 28px; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- scalloped divider (cup-rim motif) ---------- */
+  .scallop{
+    width:100%;
+    height:26px;
+    background-repeat:repeat-x;
+    background-size:36px 26px;
+  }
+  .scallop-down{
+    background-image: radial-gradient(circle at 18px -6px, transparent 18px, var(--bg) 19px);
+  }
+  .scallop-down.on-beige{
+    background-image: radial-gradient(circle at 18px -6px, transparent 18px, var(--beige) 19px);
+  }
+  .scallop-down.on-paper{
+    background-image: radial-gradient(circle at 18px -6px, transparent 18px, var(--paper) 19px);
+  }
+  .scallop-up{
+    background-image: radial-gradient(circle at 18px 32px, transparent 18px, var(--bg) 19px);
+  }
+  .scallop-up.from-beige{
+    background-image: radial-gradient(circle at 18px 32px, transparent 18px, var(--beige) 19px);
+    transform:translateY(-1px);
+  }
+
+  /* ---------- nav ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,242,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(122,92,77,0.15);
+  }
+  header.nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:70px;
+  }
+  .brand{
+    font-family:"Noto Serif TC", serif;
+    font-weight:900;
+    font-size:1.15rem;
+    letter-spacing:0.06em;
+    color:var(--brown);
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark{
+    width:34px; height:34px; border-radius:50%;
+    border:2px solid var(--rim-green);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  .nav-cta{
+    background:var(--brown);
+    color:var(--paper);
+    padding:9px 20px;
+    border-radius:30px;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    white-space:nowrap;
+    box-shadow:0 4px 14px rgba(122,92,77,0.28);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{ transform:translateY(-2px); box-shadow:0 8px 18px rgba(122,92,77,0.35); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:flex-end;
+    color:#fff;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:saturate(1.05) contrast(1.02);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(75,59,53,0.15) 0%, rgba(75,59,53,0.35) 45%, rgba(43,30,25,0.86) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    width:100%;
+    padding-bottom:70px;
+  }
+  .eyebrow{
+    font-family:"Cormorant Garamond", serif;
+    font-style:italic;
+    letter-spacing:0.35em;
+    font-size:0.85rem;
+    color:var(--latte);
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:inline-block;
+    border-top:1px solid var(--latte);
+    border-bottom:1px solid var(--latte);
+    padding:6px 0;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 5vw, 3.4rem);
+    font-weight:900;
+    line-height:1.4;
+    max-width:820px;
+    text-shadow:0 2px 18px rgba(0,0,0,0.25);
+  }
+  .hero p.sub{
+    margin-top:22px;
+    font-weight:300;
+    font-size:1.05rem;
+    max-width:520px;
+    color:#F1E8DC;
+    line-height:2;
+  }
+  .hero-cta{
+    display:inline-block;
+    margin-top:34px;
+    background:var(--rim-green);
+    color:#fff;
+    padding:15px 34px;
+    border-radius:2px;
+    font-size:0.95rem;
+    letter-spacing:0.08em;
+    position:relative;
+    transition:background .25s ease, transform .25s ease;
+  }
+  .hero-cta:hover{ background:#4e5b41; transform:translateY(-2px); }
+
+  /* ---------- generic section ---------- */
+  section{ position:relative; padding:90px 0; }
+  .kicker{
+    font-family:"Cormorant Garamond", serif;
+    font-style:italic;
+    color:var(--taupe);
+    letter-spacing:0.25em;
+    font-size:0.95rem;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h2.title{
+    font-size:clamp(1.5rem, 3vw, 2.15rem);
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:26px;
+    line-height:1.6;
+  }
+  p.lead{ font-size:1.02rem; color:#5c4a42; max-width:640px; }
+
+  /* ---------- section 2: what is nanyang coffee ---------- */
+  .split{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center;
+  }
+  .split .figure{ position:relative; }
+  .split .figure img{
+    width:100%; border-radius:4px;
+    box-shadow:0 24px 50px -20px rgba(75,59,53,0.45);
+  }
+  .split .figure .ring{
+    position:absolute; bottom:-28px; left:-28px;
+    width:96px; height:96px; border-radius:50%;
+    background:var(--paper);
+    border:2px dashed var(--rim-green);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-family:"Noto Serif TC", serif;
+    font-weight:700;
+    font-size:0.78rem;
+    color:var(--brown);
+    line-height:1.4;
+    box-shadow:0 10px 24px rgba(75,59,53,0.2);
+  }
+  ul.points{ margin-top:24px; }
+  ul.points li{
+    padding:14px 0 14px 30px;
+    position:relative;
+    border-bottom:1px solid rgba(122,92,77,0.15);
+    color:#5c4a42;
+  }
+  ul.points li::before{
+    content:"☕";
+    position:absolute; left:0; top:12px;
+    font-size:0.85rem;
+  }
+  ul.points li:last-child{ border-bottom:none; }
+
+  /* ---------- section 3: heritage on beige ---------- */
+  .heritage{ background:var(--beige); }
+  .heritage .split{ grid-template-columns:0.9fr 1.1fr; }
+  .heritage blockquote{
+    font-family:"Noto Serif TC", serif;
+    font-size:1.25rem;
+    font-weight:500;
+    color:var(--ink);
+    line-height:2;
+    border-left:3px solid var(--rim-green);
+    padding-left:26px;
+    margin:26px 0;
+  }
+  .heritage .signoff{ color:var(--brown); font-size:0.9rem; letter-spacing:0.05em; }
+
+  /* ---------- section 4: four pillars ---------- */
+  .pillars-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:26px; margin-top:44px;
+  }
+  .pillar{
+    background:var(--paper);
+    border-radius:6px;
+    padding:34px 24px;
+    text-align:center;
+    box-shadow:0 14px 30px -18px rgba(75,59,53,0.3);
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .pillar:hover{ transform:translateY(-6px); box-shadow:0 20px 36px -16px rgba(75,59,53,0.38); }
+  .pillar .stamp{
+    width:64px; height:64px; margin:0 auto 18px;
+    border-radius:50%;
+    border:2px solid var(--rim-green);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem;
+    color:var(--rim-green);
+    overflow:hidden;
+  }
+  .pillar .stamp img{ width:100%; height:100%; object-fit:cover; }
+  .pillar h3{ font-size:1.02rem; font-weight:700; margin-bottom:10px; color:var(--ink); }
+  .pillar p{ font-size:0.88rem; color:#6b584f; }
+
+  /* ---------- bean banner strip ---------- */
+  .bean-banner{
+    position:relative;
+    min-height:46vh;
+    display:flex; align-items:center;
+    overflow:hidden;
+    color:#fff;
+  }
+  .bean-banner img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:saturate(1.05);
+  }
+  .bean-banner::before{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(43,30,25,0.82) 0%, rgba(43,30,25,0.42) 55%, rgba(43,30,25,0.12) 100%);
+  }
+  .bean-banner .inner{
+    position:relative; z-index:2;
+    max-width:460px;
+  }
+  .bean-banner .kicker{ color:var(--latte); }
+  .bean-banner h2{
+    font-size:clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight:700; line-height:1.7; margin-bottom:16px; color:#fff;
+  }
+  .bean-banner p{ color:#EADFCF; font-size:0.95rem; line-height:1.9; }
+  .bean-chips{ display:flex; gap:10px; margin-top:22px; flex-wrap:wrap; }
+  .bean-chip{
+    border:1px solid rgba(255,255,255,0.4);
+    padding:7px 16px; border-radius:20px;
+    font-size:0.78rem; letter-spacing:0.04em;
+    color:#F5EEE3;
+  }
+  @media (max-width:880px){
+    .bean-banner::before{ background:linear-gradient(180deg, rgba(43,30,25,0.5) 0%, rgba(43,30,25,0.86) 70%); }
+    .bean-banner{ align-items:flex-end; padding-bottom:44px; }
+  }
+
+  /* ---------- section 5: moments ---------- */
+  .moments{ background:var(--paper); }
+  .moments-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    margin-top:44px;
+    border-top:1px solid rgba(122,92,77,0.18);
+    border-left:1px solid rgba(122,92,77,0.18);
+  }
+  .moment{
+    padding:36px 26px;
+    border-right:1px solid rgba(122,92,77,0.18);
+    border-bottom:1px solid rgba(122,92,77,0.18);
+  }
+  .moment .time-en{
+    font-family:"Cormorant Garamond", serif;
+    font-style:italic;
+    color:var(--taupe);
+    font-size:1.05rem;
+    letter-spacing:0.08em;
+  }
+  .moment h3{ margin:8px 0 12px; font-size:1.05rem; color:var(--ink); }
+  .moment p{ font-size:0.88rem; color:#6b584f; }
+
+  /* ---------- section 6: testimonials ---------- */
+  .testimonials{ background:var(--ink); color:#F1E8DC; }
+  .testimonials .kicker{ color:var(--latte); }
+  .testimonials h2.title{ color:#fff; }
+  .t-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-top:44px;
+  }
+  .t-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(216,195,165,0.25);
+    border-radius:6px;
+    padding:30px 28px;
+  }
+  .t-card .stars{ color:var(--latte); letter-spacing:3px; font-size:0.85rem; margin-bottom:14px; }
+  .t-card p{ font-family:"Noto Serif TC", serif; font-size:1.02rem; line-height:1.9; color:#F5EEE3; }
+
+  /* ---------- section 7: breakfast culture ---------- */
+  .culture{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  .culture .figure img{ width:100%; border-radius:4px; box-shadow:0 24px 50px -20px rgba(75,59,53,0.4); }
+  .combo-list{ margin-top:26px; display:flex; flex-direction:column; gap:16px; }
+  .combo-item{
+    display:flex; align-items:center; gap:16px;
+    background:var(--beige);
+    padding:16px 20px; border-radius:6px;
+  }
+  .combo-item .ico{ font-size:1.4rem; }
+  .combo-item .txt{ font-weight:500; color:var(--ink); }
+
+  /* ---------- section 8: faq ---------- */
+  .faq{ background:var(--beige); }
+  .faq-list{ margin-top:40px; max-width:760px; }
+  details{
+    background:var(--paper);
+    border-radius:6px;
+    margin-bottom:14px;
+    padding:20px 24px;
+    box-shadow:0 8px 20px -14px rgba(75,59,53,0.3);
+  }
+  summary{
+    cursor:pointer;
+    font-weight:600;
+    color:var(--brown);
+    list-style:none;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:1rem;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{
+    content:"+";
+    font-size:1.3rem;
+    color:var(--taupe);
+    transition:transform .25s ease;
+  }
+  details[open] summary::after{ transform:rotate(45deg); }
+  details p{ margin-top:14px; color:#5c4a42; font-size:0.92rem; }
+
+  /* ---------- final cta ---------- */
+  .final-cta{
+    position:relative;
+    min-height:64vh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+  }
+  .final-cta img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .final-cta::before{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(43,30,25,0.78), rgba(43,30,25,0.9));
+  }
+  .final-cta .inner{ position:relative; z-index:2; max-width:640px; padding:0 24px; }
+  .final-cta h2{
+    font-size:clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight:700; margin-bottom:26px; line-height:1.6;
+  }
+  .final-cta p{ color:#EADFCF; line-height:2.1; margin-bottom:30px; }
+  .final-cta .cta-btn{
+    display:inline-block;
+    background:var(--rim-green);
+    padding:16px 40px;
+    border-radius:2px;
+    font-size:1rem; letter-spacing:0.06em;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .final-cta .cta-btn:hover{ transform:translateY(-2px); background:#4e5b41; }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--ink); color:#cbb9ab; padding:44px 0 30px; text-align:center; }
+  footer .tagline{
+    font-family:"Noto Serif TC", serif;
+    color:#F1E8DC; font-size:1.05rem; margin-bottom:16px;
+  }
+  footer .palette-bar{ display:flex; justify-content:center; margin:22px 0; gap:6px; }
+  footer .swatch{ width:26px; height:8px; border-radius:2px; }
+  footer .fine{ font-size:0.78rem; letter-spacing:0.04em; color:#a9967f; margin-top:10px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 880px){
+    .split, .culture{ grid-template-columns:1fr; gap:36px; }
+    .heritage .split{ grid-template-columns:1fr; }
+    .pillars-grid{ grid-template-columns:repeat(2,1fr); }
+    .moments-grid{ grid-template-columns:repeat(2,1fr); }
+    .t-grid{ grid-template-columns:1fr; }
+    .split .figure .ring{ display:none; }
+    section{ padding:64px 0; }
+    .nav-cta{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="mark">☕</span>南洋傳統咖啡</div>
+    <a class="nav-cta" href="#cta">一起傳承咖啡文化</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1757122977917-2e223f84f381?fm=jpg&q=80&w=2000&auto=format&fit=crop" alt="老咖啡店裡，長輩靜靜坐著喝一杯南洋咖啡">
+  <div class="hero-inner wrap">
+    <span class="eyebrow accent-en">Nanyang Traditional Coffee</span>
+    <h1>一杯南洋咖啡，<br>一段家的故事。</h1>
+    <p class="sub">從第一口濃郁的咖啡香開始，喚醒的不只是精神，還有那些陪伴我們長大的回憶。每天的一杯咖啡，都是一份來自南洋的人情味。</p>
+    <a class="hero-cta" href="#cta">一起把南洋咖啡文化流傳下去</a>
+  </div>
+</section>
+<div class="scallop scallop-down"></div>
+
+<!-- SECTION 2 -->
+<section class="reveal">
+  <div class="wrap split">
+    <div>
+      <span class="kicker accent-en">What is Nanyang Kopi</span>
+      <h2 class="title">不只是咖啡，<br>更是一種生活方式。</h2>
+      <p class="lead">南洋傳統咖啡，不追求複雜的沖煮方式，也不需要記住一長串咖啡名稱。它講究的是熟悉的炭燒香氣，與一杯陪伴無數家庭成長的味道。在南洋，一杯咖啡，就是一天最美好的開始。</p>
+      <ul class="points">
+        <li>傳統烘焙工藝</li>
+        <li>香濃醇厚的口感</li>
+        <li>熟悉的炭燒香氣</li>
+        <li>一杯陪伴無數家庭成長的味道</li>
+      </ul>
+    </div>
+    <div class="figure">
+      <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="白瓷咖啡杯與咖啡豆，放在木質桌面上">
+      <div class="ring">濃郁醇厚<br>古早香氣</div>
+    </div>
+  </div>
+</section>
+
+<div class="scallop scallop-down on-beige"></div>
+<!-- SECTION 3 -->
+<section class="heritage reveal">
+  <div class="wrap split">
+    <div class="figure">
+      <img src="https://images.unsplash.com/photo-1649301920380-54955644e025?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="老式咖啡店裡，一整排傳統白瓷咖啡杯">
+    </div>
+    <div>
+      <span class="kicker accent-en">A Taste Passed Down</span>
+      <h2 class="title">有些味道，<br>值得一代一代流傳。</h2>
+      <p class="lead">以前，人們總喜歡到街角的咖啡店。老闆記得你的口味，鄰居聊著家常，孩子吃著咖椰吐司，大人慢慢品味著一杯熱咖啡。</p>
+      <blockquote>這樣的日常，也許簡單，卻是許多人最深刻的回憶。</blockquote>
+      <p class="signoff">如今，我們希望把這份熟悉的味道繼續傳承下去。</p>
+    </div>
+  </div>
+</section>
+<div class="scallop scallop-up from-beige"></div>
+
+<!-- SECTION 4 -->
+<section class="reveal">
+  <div class="wrap" style="text-align:center;">
+    <span class="kicker accent-en">Our Craft</span>
+    <h2 class="title">每一杯，都堅持傳統工藝。</h2>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="stamp">☕</div>
+        <h3>傳統南洋烘焙</h3>
+        <p>保留濃郁香氣與醇厚口感。</p>
+      </div>
+      <div class="pillar">
+        <div class="stamp"><img src="https://images.unsplash.com/photo-1580933073521-dc49ac0d4e6a?fm=jpg&q=80&w=300&auto=format&fit=crop" alt="精選咖啡豆"></div>
+        <h3>嚴選咖啡豆</h3>
+        <p>選用優質咖啡豆，只為呈現最經典的南洋風味。</p>
+      </div>
+      <div class="pillar">
+        <div class="stamp"><img src="https://images.unsplash.com/photo-1606486544554-164d98da4889?fm=jpg&q=80&w=300&auto=format&fit=crop" alt="用心烘焙的咖啡豆"></div>
+        <h3>用心烘焙</h3>
+        <p>每一道工序都講究細節，只為沖泡出熟悉的香氣。</p>
+      </div>
+      <div class="pillar">
+        <div class="stamp">❤️</div>
+        <h3>人情味</h3>
+        <p>真正令人回味的，不只是咖啡，而是陪伴你的人。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEAN BANNER -->
+<section class="bean-banner reveal">
+  <img src="https://images.unsplash.com/photo-1690983326555-8b8e27843a32?fm=jpg&q=80&w=2000&auto=format&fit=crop" alt="一勺剛烘焙好的南洋咖啡豆">
+  <div class="wrap">
+    <div class="inner">
+      <span class="kicker accent-en">From Bean to Cup</span>
+      <h2>從一顆咖啡豆，<br>開始的南洋味道。</h2>
+      <p>每一顆豆子，都經過嚴格篩選與傳統炭火烘焙，鎖住南洋咖啡獨有的焦糖香氣與濃郁口感。</p>
+      <div class="bean-chips">
+        <span class="bean-chip">嚴選豆源</span>
+        <span class="bean-chip">傳統炭燒烘焙</span>
+        <span class="bean-chip">現磨現沖</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 -->
+<section class="moments reveal">
+  <div class="wrap" style="text-align:center;">
+    <span class="kicker accent-en">Every Moment of the Day</span>
+    <h2 class="title">無論什麼時候，都適合來一杯。</h2>
+  </div>
+  <div class="wrap">
+    <div class="moments-grid">
+      <div class="moment">
+        <div class="time-en">Morning</div>
+        <h3>早晨</h3>
+        <p>搭配咖椰吐司與半熟蛋，開啟美好的一天。</p>
+      </div>
+      <div class="moment">
+        <div class="time-en">Afternoon</div>
+        <h3>下午</h3>
+        <p>工作告一段落，讓香濃咖啡陪你放鬆一下。</p>
+      </div>
+      <div class="moment">
+        <div class="time-en">Gathering</div>
+        <h3>聚會</h3>
+        <p>朋友聊天、家人相聚，一杯咖啡拉近彼此距離。</p>
+      </div>
+      <div class="moment">
+        <div class="time-en">Holiday</div>
+        <h3>假日</h3>
+        <p>放慢腳步，享受屬於自己的悠閒時光。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 -->
+<section class="testimonials reveal">
+  <div class="wrap">
+    <span class="kicker accent-en">Why People Love It</span>
+    <h2 class="title">因為熟悉，所以難忘。</h2>
+    <div class="t-grid">
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>喝第一口，就想起小時候陪爸爸去咖啡店。</p>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>香氣很濃，但喝起來很順口。</p>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>配咖椰吐司，就是最經典的南洋早餐。</p>
+      </div>
+      <div class="t-card">
+        <div class="stars">★★★★★</div>
+        <p>這不是流行，而是陪伴我們長大的味道。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7 -->
+<section class="reveal">
+  <div class="wrap culture">
+    <div class="figure">
+      <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="咖椰吐司與半熟蛋的南洋早餐組合">
+    </div>
+    <div>
+      <span class="kicker accent-en">The Classic Set</span>
+      <h2 class="title">最經典的組合</h2>
+      <div class="combo-list">
+        <div class="combo-item"><span class="ico">☕</span><span class="txt">南洋傳統咖啡</span></div>
+        <div class="combo-item"><span class="ico">🍞</span><span class="txt">咖椰牛油吐司</span></div>
+        <div class="combo-item"><span class="ico">🥚</span><span class="txt">半熟蛋</span></div>
+      </div>
+      <p class="lead" style="margin-top:24px;">這不只是早餐，更是一代代人共同的生活記憶。</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: FAQ -->
+<section class="faq reveal">
+  <div class="wrap">
+    <span class="kicker accent-en">FAQ</span>
+    <h2 class="title">常見問題</h2>
+    <div class="faq-list">
+      <details>
+        <summary>南洋咖啡和一般咖啡有什麼不同？</summary>
+        <p>南洋咖啡採用傳統烘焙方式，口感更加濃郁醇厚，散發獨特的焦糖與炭燒香氣，風味與一般咖啡有所不同。</p>
+      </details>
+      <details>
+        <summary>可以加牛奶嗎？</summary>
+        <p>當然可以。無論是黑咖啡、加煉奶或淡奶，都各有特色，也是南洋咖啡文化的一部分。</p>
+      </details>
+      <details>
+        <summary>適合每天喝嗎？</summary>
+        <p>只要依照個人的咖啡因攝取習慣適量飲用，就能成為每天享受生活的一部分。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="cta">
+  <img src="https://images.unsplash.com/photo-1596098823457-74e360fcd023?fm=jpg&q=80&w=2000&auto=format&fit=crop" alt="咖啡蒸氣緩緩升起">
+  <div class="inner">
+    <span class="eyebrow accent-en">For the Next Generation</span>
+    <h2>把這份熟悉的味道，留給下一代。</h2>
+    <p>一杯咖啡，承載的不只是香氣，更是一間老咖啡店的笑聲、一張陪伴家人的餐桌、以及屬於南洋的生活文化。今天，就讓我們一起把這份溫暖傳承下去。</p>
+    <a class="cta-btn" href="#">☕ 一起傳承南洋咖啡文化</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="tagline">濃的是咖啡，暖的是人情。</div>
+    <div class="palette-bar">
+      <span class="swatch" style="background:#9D8189"></span>
+      <span class="swatch" style="background:#E8D8C4"></span>
+      <span class="swatch" style="background:#7A5C4D"></span>
+      <span class="swatch" style="background:#D8C3A5"></span>
+    </div>
+    <div class="fine">南洋傳統咖啡 Nanyang Traditional Coffee — 一杯南洋咖啡，溫暖一整天。</div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold:0.12 });
+    items.forEach(i=>io.observe(i));
+  } else {
+    items.forEach(i=>i.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
